@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scan2Order</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f5f6fa;color:#222}
+header{background:#142b24;color:white;padding:22px;text-align:center}
+header h1{margin:0}
+main{max-width:650px;margin:25px auto;padding:15px}
+.card{background:white;padding:16px;margin:12px 0;border-radius:12px;box-shadow:0 2px 8px #ddd}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px}
+button{background:#168653;color:white;border:0;padding:10px 15px;border-radius:7px}
+#cart{font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+<h1>Scan2Order</h1>
+<p>Al Andaz Zaiqa</p>
+<p>Fresh Food • Easy Ordering</p>
+</header>
+<main>
+<h2>Our Menu</h2>
+<div id="menu"></div>
+<div class="card">
+<h2>Your Cart</h2>
+<div id="cart">No items added</div>
+<p id="total">Total: ₹0</p>
+<button onclick="sendOrder()">Order on WhatsApp</button>
+</div>
+</main>
+<script>
+const items=[
+{name:"Burger",price:80},
+{name:"Chowmein Half",price:50},
+{name:"Chowmein Full",price:70},
+{name:"French Fries",price:80},
+{name:"Chicken Popcorn",price:120}
+];
+let cart=[];
+function showMenu(){
+document.getElementById("menu").innerHTML=items.map((item,i)=>`
+<div class="card item">
+<div><b>${item.name}</b><br>₹${item.price}</div>
+<button onclick="addItem(${i})">Add</button>
+</div>`).join("");
+}
+function addItem(i){
+cart.push(items[i]);
+showCart();
+}
+function showCart(){
+let total=cart.reduce((s,x)=>s+x.price,0);
+document.getElementById("cart").innerHTML=cart.length?
+cart.map(x=>x.name+" - ₹"+x.price).join("<br>"):"No items added";
+document.getElementById("total").innerText="Total: ₹"+total;
+}
+function sendOrder(){
+if(!cart.length){alert("Please add an item first");return;}
+let total=cart.reduce((s,x)=>s+x.price,0);
+let message="New Order - Al Andaz Zaiqa\n"+
+cart.map(x=>x.name+" ₹"+x.price).join("\n")+
+"\nTotal: ₹"+total;
+window.open("https://wa.me/919305087815?text="+encodeURIComponent(message),"_blank");
+}
+showMenu();
+</script>
+</body>
+</html>
